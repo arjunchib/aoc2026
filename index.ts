@@ -15,15 +15,14 @@ const day = dayArg ? Number.parseInt(dayArg) : getLargestDay();
 const mod = await import(`./day${day}/main.ts`);
 
 async function readFile(path: string) {
-  // try {
-  //   return (await Bun.file(path).text()).trim();
-  // } catch {
-  //   return "";
-  // }
-  const { default: content } = await import(path, {
-    with: { type: "text" },
-  });
-  return content.trim();
+  try {
+    const { default: content } = await import(path, {
+      with: { type: "text" },
+    });
+    return content.trim();
+  } catch {
+    return "";
+  }
 }
 
 const example = await readFile(`./day${day}/example.txt`);
